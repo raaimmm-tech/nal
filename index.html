@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Налоговая Система РК 2026 - Интерактивная Схема</title>
+    <style>
+        :root {
+            --color-bg-primary: #0f172a;
+            --color-bg-secondary: #1e293b;
+            --color-bg-tertiary: #334155;
+            --color-accent: #38bdf8;
+            --color-accent-hover: #0ea5e9;
+            --color-success: #10b981;
+            --color-warning: #f59e0b;
+            --color-danger: #ef4444;
+            --color-text: #f1f5f9;
+            --color-text-muted: #94a3b8;
+            --color-border: rgba(148, 163, 184, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--color-bg-primary);
+            color: var(--color-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, var(--color-bg-secondary) 0%, var(--color-bg-tertiary) 100%);
+            border-radius: 16px;
+            margin-bottom: 30px;
+            border: 1px solid var(--color-border);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--color-accent) 0%, #60a5fa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            color: var(--color-text-muted);
+            font-size: 1.1rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            color: var(--color-text);
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .tab-btn:hover {
+            background: var(--color-bg-tertiary);
+            border-color: var(--color-accent);
+        }
+
+        .tab-btn.active {
+            background: var(--color-accent);
+            color: var(--color-bg-primary);
+            border-color: var(--color-accent);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            border-color: var(--color-accent);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(56, 189, 248, 0.15);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--color-accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .card-content {
+            color: var(--color-text-muted);
+            line-height: 1.8;
+        }
+
+        .highlight {
+            color: var(--color-accent);
+            font-weight: 600;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 4px;
+        }
+
+        .badge-new {
+            background: var(--color-success);
+            color: white;
+        }
+
+        .badge-warning {
+            background: var(--color-warning);
+            color: white;
+        }
+
+        .badge-danger {
+            background: var(--color-danger);
+            color: white;
+        }
+
+        .badge-info {
+            background: var(--color-accent);
+            color: var(--color-bg-primary);
+        }
+
+        .flow-diagram {
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+
+        .flow-step {
+            background: var(--color-bg-tertiary);
+            border: 2px solid var(--color-accent);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            position: relative;
+        }
+
+        .flow-step::after {
+            content: '↓';
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.5rem;
+            color: var(--color-accent);
+        }
+
+        .flow-step:last-child::after {
+            display: none;
+        }
+
+        .flow-step-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--color-accent);
+            margin-bottom: 10px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--color-bg-secondary);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .comparison-table th {
+            background: var(--color-bg-tertiary);
+            color: var(--color-accent);
+            font-weight: 600;
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .warning-box {
+            background: rgba(239, 68, 68, 0.1);
+            border-left: 4px solid var(--color-danger);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .info-box {
+            background: rgba(56, 189, 248, 0.1);
+            border-left: 4px solid var(--color-accent);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .success-box {
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 4px solid var(--color-success);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .list-item {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .list-item:last-child {
+            border-bottom: none;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-accent);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: var(--color-text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tabs {
+                flex-wrap: wrap;
+            }
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--color-accent);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding-left: 20px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -36px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--color-accent);
+            border: 3px solid var(--color-bg-primary);
+        }
+
+        .accordion {
+            margin: 15px 0;
+        }
+
+        .accordion-item {
+            background: var(--color-bg-tertiary);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        .accordion-header:hover {
+            background: rgba(56, 189, 248, 0.1);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .accordion-content-inner {
+            padding: 0 20px 20px;
+        }
+
+        .accordion-item.active .accordion-content {
+            max-height: 1000px;
+        }
+
+        .arrow {
+            transition: transform 0.3s;
+        }
+
+        .accordion-item.active .arrow {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 НАЛОГОВАЯ СИСТЕМА РК 2026</h1>
+            <p>Новый Налоговый Кодекс | Вступил в силу 1 января 2026 года</p>
+            <div style="margin-top: 15px;">
+                <span class="badge badge-new">ЦИФРОВИЗАЦИЯ</span>
+                <span class="badge badge-info">СЕРВИСНАЯ МОДЕЛЬ</span>
+                <span class="badge badge-warning">АВТОМАТИЗАЦИЯ</span>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('overview')">📋 Обзор</button>
+            <button class="tab-btn" onclick="switchTab('rates')">💰 Ставки налогов</button>
+            <button class="tab-btn" onclick="switchTab('control')">🔍 Камеральный контроль</button>
+            <button class="tab-btn" onclick="switchTab('digital')">💻 Цифровые сервисы</button>
+            <button class="tab-btn" onclick="switchTab('collection')">⚖️ Взыскание</button>
+            <button class="tab-btn" onclick="switchTab('workflow')">🔄 Жизненный цикл</button>
+        </div>
+
+        <!-- ОБЗОР -->
+        <div id="overview" class="tab-content active">
+            <div class="grid">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">📜</div>
+                        <div class="card-title">Новый НК РК</div>
+                    </div>
+                    <div class="card-content">
+                        <p><strong>Подписан:</strong> 18 июля 2025 года</p>
+                        <p><strong>Закон:</strong> №214-VIII</p>
+                        <p><strong>Вступил в силу:</strong> <span class="highlight">1 января 2026</span></p>
+                        <div class="info-box" style="margin-top: 15px;">
+                            Масштабная налоговая реформа с фокусом на цифровизацию и сервисную модель
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">📉</div>
+                        <div class="card-title">Упрощение отчётности</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="stat">
+                            <div class="stat-value">60%</div>
+                            <div class="stat-label">сокращение форм</div>
+                        </div>
+                        <p style="margin-top: 15px;">С <strong>70 форм (2009)</strong> до <strong>28 форм (2026)</strong></p>
+                        <div class="success-box" style="margin-top: 15px;">
+                            ✓ Автоформирование с нулевыми показателями<br>
+                            ✓ Отменён отзыв отчётности<br>
+                            ✓ Одна декларация по итогам года
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">🎯</div>
+                        <div class="card-title">Сервисная модель</div>
+                    </div>
+                    <div class="card-content">
+                        <p style="margin-bottom: 15px;"><strong>От контроля → к сервису</strong></p>
+                        <div class="list-item">✓ Помощь с момента регистрации</div>
+                        <div class="list-item">✓ Обучение налогоплательщиков</div>
+                        <div class="list-item">✓ Предзаполнение деклараций</div>
+                        <div class="list-item">✓ Push-уведомления</div>
+                        <div class="list-item">✓ Беззаявительные процессы</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-diagram">
+                <h2 style="margin-bottom: 20px; color: var(--color-accent);">⏱️ Мораторий на проверки</h2>
+                <div class="warning-box">
+                    <strong>⚠️ Камконтроль НЕ проводится:</strong><br>
+                    По отчётности до <strong>17.12.2025</strong> за периоды до <strong>01.01.2026</strong>
+                </div>
+                <div class="info-box">
+                    <strong>Исключения:</strong><br>
+                    • Встречные проверки<br>
+                    • По требованию прокуратуры<br>
+                    • Недропользователи<br>
+                    • Доходы нерезидентов
+                </div>
+            </div>
+        </div>
+
+        <!-- СТАВКИ НАЛОГОВ -->
+        <div id="rates" class="tab-content">
+            <div class="grid">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">📊</div>
+                        <div class="card-title">НДС</div>
+                    </div>
+                    <div class="card-content">
+                        <div style="display: flex; align-items: center; gap: 20px; margin-bottom: 15px;">
+                            <div style="text-decoration: line-through; color: var(--color-text-muted);">12%</div>
+                            <div style="font-size: 2rem; color: var(--color-danger);">→</div>
+                            <div style="font-size: 2rem; font-weight: 700; color: var(--color-danger);">16%</div>
+                        </div>
+                        <div class="warning-box">
+                            <strong>Порог регистрации снижен:</strong><br>
+                            20 000 МРП → <strong>10 000 МРП</strong><br>
+                            (≈ 43,25 млн тенге в 2026)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">💼</div>
+                        <div class="card-title">ИПН (прогрессивная шкала)</div>
+                    </div>
+                    <div class="card-content">
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Доход в год</th>
+                                    <th>Ставка</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>До 8 500 МРП<br><small style="color: var(--color-text-muted);">(≈ 33,4 млн тенге)</small></td>
+                                    <td><span class="highlight">10%</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Свыше 8 500 МРП</td>
+                                    <td><span class="highlight">15%</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="success-box" style="margin-top: 15px;">
+                            <strong>Базовый вычет увеличен:</strong><br>
+                            14 МРП → <strong>30 МРП в месяц</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">🏢</div>
+                        <div class="card-title">СНР (Спецрежимы)</div>
+                    </div>
+                    <div class="card-content">
+                        <p style="margin-bottom: 15px;"><strong>Осталось только 3 режима:</strong></p>
+                        <div class="list-item">
+                            <span class="badge badge-info">1</span> Для самозанятых
+                        </div>
+                        <div class="list-item">
+                            <span class="badge badge-info">2</span> Упрощённая декларация
+                        </div>
+                        <div class="list-item">
+                            <span class="badge badge-info">3</span> Для фермеров
+                        </div>
+                        <div class="info-box" style="margin-top: 15px;">
+                            Оптимизация режимов для упрощения администрирования
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">📈</div>
+                    <div class="card-title">ИПН для ИП на ОУР (прогрессивная шкала)</div>
+                </div>
+                <div class="card-content">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Категория</th>
+                                <th>Порог</th>
+                                <th>Ставки</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>ИП на ОУР</td>
+                                <td>230 000 МРП в год</td>
+                                <td>
+                                    До порога: <span class="highlight">10%</span><br>
+                                    Свыше: <span class="highlight">15%</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Дивиденды</td>
+                                <td>230 000 МРП в год</td>
+                                <td>
+                                    До порога: <span class="highlight">5%</span><br>
+                                    Свыше: <span class="highlight">15%</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Частная практика (адвокаты, нотариусы)</td>
+                                <td>—</td>
+                                <td><span class="highlight">9%</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- КАМЕРАЛЬНЫЙ КОНТРОЛЬ -->
+        <div id="control" class="tab-content">
+            <div class="flow-diagram">
+                <h2 style="margin-bottom: 20px; color: var(--color-accent);">🔍 Камеральный контроль - РЕВОЛЮЦИЯ</h2>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px;">
+                    <div>
+                        <h3 style="color: var(--color-text-muted); margin-bottom: 15px;">❌ ЧТО БЫЛО (до 2026)</h3>
+                        <div class="card">
+                            <div class="list-item">
+                                <span class="badge badge-danger">Высокий риск</span><br>
+                                Уведомление по сомнительным ЭСФ
+                            </div>
+                            <div class="list-item">
+                                <span class="badge badge-warning">Средний риск</span><br>
+                                Уведомление о нарушениях
+                            </div>
+                            <div class="list-item">
+                                <span class="badge badge-info">Низкий риск</span><br>
+                                Извещение "для сведения"
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 style="color: var(--color-success); margin-bottom: 15px;">✅ ЧТО СТАЛО (с 2026)</h3>
+                        <div class="card">
+                            <div class="success-box">
+                                <strong>1. Извещения отменены</strong><br>
+                                Низкий риск больше не существует
+                            </div>
+                            <div class="info-box">
+                                <strong>2. Единое уведомление о расхождениях</strong><br>
+                                Заменяет средний риск (статья 136-137)
+                            </div>
+                            <div class="warning-box">
+                                <strong>3. Контроль ЭСФ (отдельно)</strong><br>
+                                Статья 142 - для сомнительных сделок
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-step-title">ШАГ 1: Выявление расхождений</div>
+                    <p>Автоматизированная система (СУНР) анализирует отчётность и данные госорганов. При обнаружении несоответствий формируется уведомление.</p>
+                    <div class="info-box" style="margin-top: 10px;">
+                        <strong>СУНР</strong> - Система управления налоговыми рисками (заменила СУР)
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-step-title">ШАГ 2: Уведомление о расхождениях</div>
+                    <p><strong>Срок исполнения:</strong> <span class="highlight">30 рабочих дней</span></p>
+                    <p style="margin-top: 10px;"><strong>Варианты действий:</strong></p>
+                    <div class="list-item">✓ Устранить нарушения + подать корректную отчётность</div>
+                    <div class="list-item">✓ Предоставить пояснения о причинах расхождений</div>
+                    <div class="list-item">✓ Обжаловать в судебном порядке</div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-step-title">ШАГ 3: Санкции при неисполнении</div>
+                    <div class="warning-box">
+                        <strong>⚠️ БЫСТРЫЕ САНКЦИИ - на следующий день:</strong><br><br>
+                        <div class="list-item">🚫 Приостановление банковских операций</div>
+                        <div class="list-item">🚫 Приостановление выписки ЭСФ (блокирует деятельность!)</div>
+                        <div class="list-item">🚫 Ограничение доступа к интернет-ресурсам</div>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-step-title">ОТДЕЛЬНО: Контроль выписки ЭСФ (статья 142)</div>
+                    <p>Для сомнительных сделок и операций:</p>
+                    <div class="warning-box" style="margin-top: 10px;">
+                        <strong>Уведомление о подтверждении фактического совершения оборота</strong><br>
+                        При подтверждении рисков → приостановление выписки ЭСФ
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">⚡</div>
+                    <div class="card-title">Ключевые отличия новой системы</div>
+                </div>
+                <div class="card-content">
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span><strong>Философия изменилась</strong></span>
+                                <span class="arrow">▼</span>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-content-inner">
+                                    От "фиксации нарушений" → к "добровольному устранению расхождений"<br>
+                                    Фокус на помощи налогоплательщику, а не на наказании
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span><strong>Быстрее санкции</strong></span>
+                                <span class="arrow">▼</span>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-content-inner">
+                                    Раньше: среднему риску не было приостановления ЭСФ<br>
+                                    Теперь: неисполнение → блокировка уже на следующий день
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span><strong>Упрощение системы</strong></span>
+                                <span class="arrow">▼</span>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-content-inner">
+                                    3 уровня риска → 2 механизма контроля<br>
+                                    Меньше бумажной работы, больше автоматизации
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ЦИФРОВЫЕ СЕРВИСЫ -->
+        <div id="digital" class="tab-content">
+            <div class="card" style="margin-bottom: 20px;">
+                <div class="card-header">
+                    <div class="card-icon">💻</div>
+                    <div class="card-title">ИСНА - Интегрированная Система Налогового Администрирования</div>
+                </div>
+                <div class="card-content">
+                    <div class="info-box">
+                        Заменяет <strong>7 действующих систем:</strong> ИНИС, ЦУЛС, Акциз, СОНО, КНП, Портал, ИШ
+                    </div>
+                    <div class="grid" style="margin-top: 20px;">
+                        <div>
+                            <h4 style="color: var(--color-accent); margin-bottom: 10px;">Технологии</h4>
+                            <div class="list-item">✓ Микросервисная архитектура</div>
+                            <div class="list-item">✓ Высоконагруженная система</div>
+                            <div class="list-item">✓ Интеграция с 40+ внешними ИС</div>
+                            <div class="list-item">✓ Открытые API для внешних систем</div>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--color-accent); margin-bottom: 10px;">Производительность</h4>
+                            <div class="stat">
+                                <div class="stat-value">1 мин</div>
+                                <div class="stat-label">обработка документов</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">250k+</div>
+                                <div class="stat-label">одновременных пользователей</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">🔔</div>
+                        <div class="card-title">Автоматизация</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="list-item">
+                            <strong>Автоформирование деклараций</strong><br>
+                            С нулевыми показателями при непредставлении
+                        </div>
+                        <div class="list-item">
+                            <strong>Push-уведомления</strong><br>
+                            О сроках, регистрации по НДС, важных событиях
+                        </div>
+                        <div class="list-item">
+                            <strong>Автовозврат</strong><br>
+                            Госпошлины и других платежей
+                        </div>
+                        <div class="list-item">
+                            <strong>Автозачёт налогов</strong><br>
+                            Беззаявительный процесс
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">📱</div>
+                        <div class="card-title">КНП ИСНА</div>
+                    </div>
+                    <div class="card-content">
+                        <p style="margin-bottom: 15px;"><strong>Ссылка:</strong> <span class="highlight">https://knp.kgd.gov.kz</span></p>
+                        <div class="list-item">✓ Подача налоговой отчётности</div>
+                        <div class="list-item">✓ Получение уведомлений и извещений</div>
+                        <div class="list-item">✓ Отслеживание статусов документов</div>
+                        <div class="list-item">✓ Налоговые заявления (зачёт/возврат)</div>
+                        <div class="list-item">✓ Базовое обучение в ИС ЭСФ</div>
+                        <div class="success-box" style="margin-top: 15px;">
+                            Оптимизированный функционал + улучшенное взаимодействие
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">🎁</div>
+                        <div class="card-title">Приложение Amian</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="list-item">
+                            <strong>Регистрация чеков</strong><br>
+                            Получение призов и кэшбэка
+                        </div>
+                        <div class="list-item">
+                            <strong>Контроль бизнеса</strong><br>
+                            Сообщения о нарушениях кассовой дисциплины
+                        </div>
+                        <div class="info-box" style="margin-top: 15px;">
+                            Вовлечение граждан в налоговый контроль через геймификацию
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">📤</div>
+                    <div class="card-title">Каналы подачи отчётности</div>
+                </div>
+                <div class="card-content">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                        <div class="info-box">
+                            <strong>Бумажный</strong><br>
+                            ЦОН, почта
+                        </div>
+                        <div class="info-box">
+                            <strong>КНП ИСНА</strong><br>
+                            Основной канал
+                        </div>
+                        <div class="info-box">
+                            <strong>СОНО</strong><br>
+                            Специализированные операторы
+                        </div>
+                        <div class="info-box">
+                            <strong>eGov</strong><br>
+                            Портал госуслуг
+                        </div>
+                        <div class="info-box">
+                            <strong>e-Salyq Azamat</strong><br>
+                            Для граждан
+                        </div>
+                        <div class="info-box">
+                            <strong>e-Salyq Business</strong><br>
+                            Для бизнеса
+                        </div>
+                        <div class="info-box">
+                            <strong>Банковские приложения</strong><br>
+                            Мобильные каналы
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ВЗЫСКАНИЕ -->
+        <div id="collection" class="tab-content">
+            <div class="flow-diagram">
+                <h2 style="margin-bottom: 20px; color: var(--color-accent);">⚖️ Порядок взыскания задолженности</h2>
+                
+                <div class="flow-step">
+                    <div class="flow-step-title">До 20 МРП</div>
+                    <div class="success-box">
+                        <strong>Мягкие меры:</strong><br>
+                        • Начисление пени<br>
+                        • Извещение о задолженности
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-step-title">Свыше 20 МРП</div>
+                    <div class="warning-box">
+                        <strong>Усиленные меры:</strong><br>
+                        • Блокировка банковских счетов<br>
+                        • Инкассовое поручение
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-step-title">Свыше 45 МРП</div>
+                    <div class="warning-box">
+                        <strong>Жёсткие меры:</strong><br>
+                        • Арест имущества<br>
+                        • Опись активов<br>
+                        • Принудительное взыскание
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-step-title">Свыше 27 000 МРП (3+ месяца)</div>
+                    <div style="background: rgba(239, 68, 68, 0.2); border: 2px solid var(--color-danger); padding: 15px; border-radius: 8px;">
+                        <strong>🚫 КРИТИЧЕСКИЕ МЕРЫ:</strong><br>
+                        • Ограничение выезда за границу<br>
+                        • Запрет на регистрационные действия
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">🤝</div>
+                        <div class="card-title">Льготы при взыскании</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="success-box">
+                            <strong>Отсрочка/рассрочка БЕЗ ЗАЛОГА:</strong><br><br>
+                            <strong>Условия:</strong><br>
+                            • Наличие стажа работы<br>
+                            • Наличие сотрудников<br>
+                            • Наличие основных средств
+                        </div>
+                        <div class="info-box" style="margin-top: 15px;">
+                            <strong>Рассрочка до 1 500 МРП:</strong><br>
+                            Без залога при временных финансовых трудностях
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">🎉</div>
+                        <div class="card-title">Налоговая амнистия</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="info-box">
+                            <strong>Правила списания пени и штрафов</strong><br>
+                            (планируется с февраля 2026)
+                        </div>
+                        <div class="success-box" style="margin-top: 15px;">
+                            <strong>Условия:</strong><br>
+                            • Задолженность образована до 01.01.2026<br>
+                            • Погашение до 01.04.2026<br>
+                            • Списываются: пени и штрафы<br>
+                            • Остаётся: основной налог
+                        </div>
+                        <div class="warning-box" style="margin-top: 15px;">
+                            <strong>Также списываются:</strong><br>
+                            Штрафы за несвоевременную постановку на учёт по НДС
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">📊</div>
+                    <div class="card-title">Таблица порогов взыскания</div>
+                </div>
+                <div class="card-content">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Сумма задолженности</th>
+                                <th>Меры взыскания</th>
+                                <th>Срок</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>&lt; 20 МРП</td>
+                                <td>Пеня + извещение</td>
+                                <td>—</td>
+                            </tr>
+                            <tr>
+                                <td>≥ 20 МРП</td>
+                                <td>Блокировка счетов, инкассо</td>
+                                <td>Немедленно</td>
+                            </tr>
+                            <tr>
+                                <td>≥ 45 МРП</td>
+                                <td>Арест имущества</td>
+                                <td>После блокировки</td>
+                            </tr>
+                            <tr>
+                                <td>≥ 27 000 МРП (3+ мес)</td>
+                                <td>Ограничение выезда</td>
+                                <td>При длительной задолженности</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ЖИЗНЕННЫЙ ЦИКЛ -->
+        <div id="workflow" class="tab-content">
+            <div class="flow-diagram">
+                <h2 style="margin-bottom: 20px; color: var(--color-accent);">🔄 Жизненный цикл налогового администрирования</h2>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h3 style="color: var(--color-accent); margin-bottom: 10px;">1️⃣ Регистрация налогоплательщика</h3>
+                        <div class="card">
+                            <div class="list-item">✓ Автоматическая регистрация при создании субъекта</div>
+                            <div class="list-item">✓ Помощь и обучение с момента регистрации</div>
+                            <div class="list-item">✓ Онлайн-помощник в КНП ИСНА</div>
+                            <div class="list-item">✓ Базовое обучение в ИС ЭСФ</div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h3 style="color: var(--color-accent); margin-bottom: 10px;">2️⃣ Ведение деятельности</h3>
+                        <div class="card">
+                            <div class="list-item">✓ Выписка ЭСФ через информационные системы</div>
+                            <div class="list-item">✓ Учёт операций и доходов</div>
+                            <div class="list-item">✓ Push-уведомления о важных событиях</div>
+                            <div class="list-item">✓ Мониторинг порогов (НДС, прогрессивный ИПН)</div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h3 style="color: var(--color-accent); margin-bottom: 10px;">3️⃣ Подача отчётности</h3>
+                        <div class="card">
+                            <div class="success-box">
+                                <strong>Каналы подачи:</strong> КНП ИСНА, СОНО, eGov, e-Salyq, банки
+                            </div>
+                            <div class="list-item">✓ Предзаполненные декларации</div>
+                            <div class="list-item">✓ Автоформирование с нулевыми показателями</div>
+                            <div class="list-item">✓ Одна декларация по итогам года (если обязательства &lt; 1 млн тенге)</div>
+                            <div class="list-item">✓ Отменён отзыв отчётности (кроме ф.328.00 ЕАЭС)</div>
+                            <div class="list-item">✓ Изменения через дополнительную отчётность</div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h3 style="color: var(--color-accent); margin-bottom: 10px;">4️⃣ Камеральный контроль</h3>
+                        <div class="card">
+                            <div class="info-box">
+                                <strong>СУНР</strong> автоматически анализирует отчётность
+                            </div>
+                            <div style="margin-top: 15px;">
+                                <strong>Если расхождений НЕТ:</strong>
+                                <div class="success-box" style="margin-top: 10px;">
+                                    ✓ Никаких действий не требуется<br>
+                                    ✓ Процесс завершён
+                                </div>
+                            </div>
+                            <div style="margin-top: 15px;">
+                                <strong>Если расхождения ЕСТЬ:</strong>
+                                <div class="warning-box" style="margin-top: 10px;">
+                                    → Уведомление о расхождениях<br>
+                                    → 30 рабочих дней на ответ<br>
+                                    → Варианты: устранить, пояснить, обжаловать
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h3 style="color: var(--color-accent); margin-bottom: 10px;">5️⃣ Контроль ЭСФ (при сомнительных сделках)</h3>
+                        <div class="card">
+                            <div class="warning-box">
+                                <strong>Статья 142 - отдельный механизм</strong><br><br>
+                                • Уведомление о подтверждении оборота<br>
+                                • Срок ответа: установленный период<br>
+                                • При подтверждении рисков → приостановление выписки ЭСФ
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h3 style="color: var(--color-accent); margin-bottom: 10px;">6️⃣ Санкции при неисполнении</h3>
+                        <div class="card">
+                            <div style="background: rgba(239, 68, 68, 0.2); border: 2px solid var(--color-danger); padding: 15px; border-radius: 8px;">
+                                <strong>⚡ На следующий день после истечения срока:</strong><br><br>
+                                <div class="list-item">🚫 Приостановление банковских операций (статья 86)</div>
+                                <div class="list-item">🚫 Блокировка выписки ЭСФ (статья 88)</div>
+                                <div class="list-item">🚫 Ограничение доступа к интернет-ресурсам (статья 89)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h3 style="color: var(--color-accent); margin-bottom: 10px;">7️⃣ Взыскание задолженности</h3>
+                        <div class="card">
+                            <div class="list-item">
+                                <strong>&lt; 20 МРП:</strong> Пеня + извещение
+                            </div>
+                            <div class="list-item">
+                                <strong>≥ 20 МРП:</strong> Блокировка счетов, инкассо
+                            </div>
+                            <div class="list-item">
+                                <strong>≥ 45 МРП:</strong> Арест имущества
+                            </div>
+                            <div class="list-item">
+                                <strong>≥ 27 000 МРП (3+ мес):</strong> Ограничение выезда
+                            </div>
+                            <div class="success-box" style="margin-top: 15px;">
+                                <strong>Льготы:</strong> Отсрочка/рассрочка без залога при соблюдении условий
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h3 style="color: var(--color-accent); margin-bottom: 10px;">8️⃣ Обжалование</h3>
+                        <div class="card">
+                            <div class="info-box">
+                                <strong>Право на обжалование уведомлений:</strong><br><br>
+                                • Судебный порядок<br>
+                                • Приостановление срока исполнения на время разбирательства<br>
+                                • Требуется копия судебного акта о принятии жалобы
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">💡</div>
+                    <div class="card-title">Ключевые принципы новой системы</div>
+                </div>
+                <div class="card-content">
+                    <div class="grid">
+                        <div class="success-box">
+                            <strong>Автоматизация</strong><br>
+                            Минимум ручного ввода, максимум автозаполнения
+                        </div>
+                        <div class="success-box">
+                            <strong>Проактивность</strong><br>
+                            Push-уведомления до наступления сроков
+                        </div>
+                        <div class="success-box">
+                            <strong>Прозрачность</strong><br>
+                            Все статусы и процессы видны онлайн
+                        </div>
+                        <div class="success-box">
+                            <strong>Сервис</strong><br>
+                            Помощь и обучение вместо наказания
+                        </div>
+                        <div class="success-box">
+                            <strong>Скорость</strong><br>
+                            Обработка документов за 1 минуту
+                        </div>
+                        <div class="success-box">
+                            <strong>Доступность</strong><br>
+                            Множество каналов взаимодействия
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            // Скрыть все вкладки
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+            
+            // Убрать активность со всех кнопок
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Показать выбранную вкладку
+            document.getElementById(tabName).classList.add('active');
+            
+            // Активировать кнопку
+            event.target.classList.add('active');
+            
+            // Прокрутить вверх
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleAccordion(header) {
+            const item = header.parentElement;
+            const wasActive = item.classList.contains('active');
+            
+            // Закрыть все аккордеоны
+            const allItems = document.querySelectorAll('.accordion-item');
+            allItems.forEach(i => i.classList.remove('active'));
+            
+            // Открыть текущий, если он не был активен
+            if (!wasActive) {
+                item.classList.add('active');
+            }
+        }
+
+        // Инициализация: открыть первый аккордеон в каждой группе
+        document.addEventListener('DOMContentLoaded', () => {
+            const firstAccordions = document.querySelectorAll('.accordion');
+            firstAccordions.forEach(accordion => {
+                const firstItem = accordion.querySelector('.accordion-item');
+                if (firstItem) {
+                    firstItem.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
